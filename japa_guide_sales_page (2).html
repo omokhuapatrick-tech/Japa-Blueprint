@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Japa Blueprint — Leave Nigeria the Right Way</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,600&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #0E0E0E;
+    --paper:    #F7F3EC;
+    --cream:    #EDE7D9;
+    --stamp:    #1A3A2A;
+    --green:    #2D6A4F;
+    --mint:     #52B788;
+    --gold:     #C9A84C;
+    --red:      #B5330A;
+    --muted:    #7A7165;
+    --border:   rgba(14,14,14,0.10);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── TICKER ── */
+  .ticker {
+    background: var(--stamp);
+    color: var(--mint);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 10px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 28s linear infinite;
+  }
+  .ticker-inner span { margin: 0 48px; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 72px 24px 56px;
+    text-align: center;
+    position: relative;
+  }
+
+  .passport-stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--stamp);
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+  }
+  .passport-stamp .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  .hero-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(38px, 7vw, 64px);
+    font-weight: 700;
+    line-height: 1.07;
+    color: var(--ink);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+  .hero-headline em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 20px auto 36px;
+    line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--ink); }
+
+  /* ── BOOK VISUAL ── */
+  .book-wrap {
+    position: relative;
+    display: inline-block;
+    margin: 8px 0 44px;
+  }
+  .book {
+    width: 190px;
+    height: 260px;
+    background: linear-gradient(150deg, var(--stamp) 0%, #0d2218 100%);
+    border-radius: 4px 16px 16px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 18px;
+    box-shadow: -5px 0 0 rgba(0,0,0,0.3), 6px 12px 40px rgba(0,0,0,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .book::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.25), transparent);
+    border-radius: 4px 0 0 4px;
+  }
+  .book::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 18px,
+      rgba(255,255,255,0.015) 18px,
+      rgba(255,255,255,0.015) 19px
+    );
+  }
+  .book-flag { font-size: 26px; margin-bottom: 8px; }
+  .book-title {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--mint);
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+  }
+  .book-title span {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 11px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+    margin-top: 5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .book-author {
+    font-size: 9px;
+    color: rgba(255,255,255,0.25);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .book-badge {
+    position: absolute;
+    top: -14px; right: -14px;
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.2;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    z-index: 10;
+  }
+
+  /* ── SOCIAL PROOF ROW ── */
+  .proof-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .proof-avatars { display: flex; }
+  .proof-avatars .av {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    margin-left: -8px;
+  }
+  .proof-avatars .av:first-child { margin-left: 0; }
+  .av1 { background: #2D6A4F; color: #52B788; }
+  .av2 { background: #185FA5; color: #85B7EB; }
+  .av3 { background: #712B13; color: #F0997B; }
+  .av4 { background: #5C3489; color: #C4A9EC; }
+  .proof-text { font-size: 13px; color: var(--muted); }
+  .proof-text strong { color: var(--ink); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 24px;
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 12px;
+  }
+
+  .section-headline {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--ink);
+    margin-bottom: 6px;
+    letter-spacing: -0.015em;
+  }
+  .section-headline em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--green);
+  }
+
+  /* ── PAIN POINTS ── */
+  .pain-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .pain-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #4a4640;
+    padding: 14px 16px;
+    background: var(--cream);
+    border-radius: 8px;
+    line-height: 1.5;
+  }
+  .pain-list li .x {
+    color: var(--red);
+    font-weight: 700;
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── WHAT YOU'LL GET GRID ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .what-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+  }
+  .what-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .what-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .what-card .card-body {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── CHAPTERS ── */
+  .chapter-list {
+    margin-top: 28px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .chapter {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .chapter:last-child { border-bottom: none; }
+  .chapter:hover { background: var(--cream); }
+  .ch-num {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    background: #d6ede1;
+    border-radius: 6px;
+    padding: 4px 9px;
+    min-width: 38px;
+    text-align: center;
+    margin-top: 2px;
+    flex-shrink: 0;
+    letter-spacing: 0.06em;
+  }
+  .ch-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .ch-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 28px;
+  }
+  @media (max-width: 500px) { .testi-grid { grid-template-columns: 1fr; } }
+
+  .testi {
+    background: var(--stamp);
+    border-radius: 14px;
+    padding: 20px 18px;
+  }
+  .stars { color: var(--gold); font-size: 12px; margin-bottom: 10px; }
+  .testi-quote {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.65;
+    margin-bottom: 16px;
+    font-style: italic;
+  }
+  .testi-author { display: flex; align-items: center; gap: 10px; }
+  .tav {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 13px; font-weight: 600; color: #fff; }
+  .testi-loc  { font-size: 11px; color: rgba(255,255,255,0.35); }
+
+  /* ── HIGHLIGHT CALLOUT ── */
+  .callout {
+    background: var(--stamp);
+    color: var(--mint);
+    border-radius: 12px;
+    padding: 22px 24px;
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.5;
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  /* ── CTA BLOCK ── */
+  .cta-block {
+    background: var(--cream);
+    border: 1.5px solid rgba(45,106,79,0.25);
+    border-radius: 18px;
+    padding: 40px 32px;
+    text-align: center;
+    margin-top: 28px;
+  }
+  .cta-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 10px;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 12px 0 4px;
+  }
+  .price-old {
+    font-size: 20px;
+    color: var(--muted);
+    text-decoration: line-through;
+  }
+  .price-now {
+    font-family: 'Fraunces', serif;
+    font-size: 58px;
+    font-weight: 700;
+    color: var(--stamp);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .price-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    margin-top: 4px;
+  }
+
+  /* ── DELIVERY BADGE ── */
+  .delivery-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1.5px solid var(--gold);
+    border-radius: 100px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .delivery-badge .clock { color: var(--gold); font-size: 14px; }
+
+  .buy-btn {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 6px;
+    background: var(--stamp);
+    color: var(--mint);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 18px 24px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    letter-spacing: -0.01em;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 20px rgba(26,58,42,0.25);
+  }
+  .buy-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(26,58,42,0.32);
+  }
+  .btn-sub {
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .trust-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .trust-item {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .guarantee {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .guarantee strong { color: var(--ink); }
+
+  /* ── ABOUT ── */
+  .about-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+  .about-avatar {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--stamp);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+  .about-name { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .about-bio  { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+  /* ── FAQ ── */
+  .faq-list { margin-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    background: #fff;
+  }
+  .faq-q {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .faq-a {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    text-align: center;
+    padding: 56px 24px 64px;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .final-cta .big-q {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 4vw, 30px);
+    font-style: italic;
+    font-weight: 300;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 28px;
+    max-width: 520px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ── STAMP WATERMARK (decorative) ── */
+  .stamp-deco {
+    position: absolute;
+    top: 32px; right: 24px;
+    width: 80px; height: 80px;
+    border: 3px solid rgba(45,106,79,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px;
+    color: rgba(45,106,79,0.18);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.3;
+    transform: rotate(-15deg);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 48px 20px 40px; }
+    .section { padding: 40px 20px; }
+    .cta-block { padding: 28px 20px; }
+    .price-now { font-size: 48px; }
+    .what-grid { grid-template-columns: 1fr 1fr; }
+    .about-card { flex-direction: column; }
+    .stamp-deco { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-inner { animation: none; }
+    .dot { animation: none; }
+    .buy-btn:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span>🇳🇬 Over 2,000 Nigerians already reading</span>
+    <span>✈️ Canada · UK · USA · Germany · Australia</span>
+    <span>📖 Step-by-step visa guides inside</span>
+    <span>🟢 Launch price — ends soon</span>
+    <span>🇳🇬 Over 2,000 Nigerians already reading</span>
+    <span>✈️ Canada · UK · USA · Germany · Australia</span>
+    <span>📖 Step-by-step visa guides inside</span>
+    <span>🟢 Launch price — ends soon</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="stamp-deco">JAPA<br>2025</div>
+
+  <div class="passport-stamp">
+    <div class="dot"></div>
+    For Nigerians Ready to Leave
+  </div>
+
+  <h1 class="hero-headline">
+    Stop Googling.<br>
+    Start <em>Leaving.</em>
+  </h1>
+
+  <p class="hero-sub">
+    The complete step-by-step guide to relocating abroad from Nigeria —
+    <strong>which country to pick, which visa to apply for,</strong>
+    how much it really costs, and exactly what to do first.
+  </p>
+
+  <div class="book-wrap">
+    <div class="book">
+      <div class="book-flag">✈️</div>
+      <div class="book-title">
+        The Japa Blueprint
+        <span>Your Complete Relocation Guide</span>
+      </div>
+      <div class="book-author">Nigeria · 2025 Edition</div>
+    </div>
+    <div class="book-badge">2025<br>EDITION</div>
+  </div>
+
+  <div class="proof-row">
+    <div class="proof-avatars">
+      <div class="av av1">AO</div>
+      <div class="av av2">CF</div>
+      <div class="av av3">TK</div>
+      <div class="av av4">BI</div>
+    </div>
+    <p class="proof-text"><strong>2,000+</strong> Nigerians already have this guide</p>
+  </div>
+</div>
+
+<!-- PAIN SECTION -->
+<div class="section">
+  <p class="eyebrow">Sound Familiar?</p>
+  <h2 class="section-headline">You want to japa. <em>But something keeps stopping you.</em></h2>
+
+  <ul class="pain-list">
+    <li><span class="x">✕</span> You don't know which country is realistic for your situation and budget.</li>
+    <li><span class="x">✕</span> The visa process looks confusing and you're scared of being scammed by agents.</li>
+    <li><span class="x">✕</span> You've watched 50 YouTube videos and still don't know your next step.</li>
+    <li><span class="x">✕</span> You're not sure how much to save or how long the whole process takes.</li>
+    <li><span class="x">✕</span> Everyone around you is leaving and you feel like you're falling behind.</li>
+  </ul>
+
+  <div class="callout">
+    "The problem isn't that you can't japa. The problem is nobody has given you a clear, honest, Nigeria-specific roadmap."
+  </div>
+
+  <p style="font-size:15px; color: var(--muted); line-height: 1.7;">
+    Most relocation information online is written for Americans or Europeans. This guide was built specifically for Nigerians — with the real costs in naira and dollars, the actual visa success rates for Nigerian applicants, and the countries that are truly worth your time and money in 2025.
+  </p>
+</div>
+
+<!-- WHAT YOU GET -->
+<div class="section">
+  <p class="eyebrow">What's Inside</p>
+  <h2 class="section-headline">Everything you need. <em>Nothing you don't.</em></h2>
+
+  <div class="what-grid">
+    <div class="what-card">
+      <div class="icon">🗺️</div>
+      <div class="card-title">Country Comparison</div>
+      <div class="card-body">Canada, UK, USA, Germany, Australia & more — ranked by ease of access for Nigerians.</div>
+    </div>
+    <div class="what-card">
+      <div class="icon">📋</div>
+      <div class="card-title">Visa Breakdown</div>
+      <div class="card-body">Every major visa route explained in plain English — no legal jargon.</div>
+    </div>
+    <div class="what-card">
+      <div class="icon">💰</div>
+      <div class="card-title">Real Cost Estimates</div>
+      <div class="card-body">How much to save, when to save it, and how to avoid being overcharged.</div>
+    </div>
+    <div class="what-card">
+      <div class="icon">🛡️</div>
+      <div class="card-title">Scam Prevention</div>
+      <div class="card-body">How to spot fake agents and protect yourself from visa fraud.</div>
+    </div>
+    <div class="what-card">
+      <div class="icon">📄</div>
+      <div class="card-title">Document Checklist</div>
+      <div class="card-body">A complete list of everything you need to gather before applying.</div>
+    </div>
+    <div class="what-card">
+      <div class="icon">🇳🇬</div>
+      <div class="card-title">Nigeria-Specific</div>
+      <div class="card-body">Written for Nigerian passport holders — not foreigners guessing about Nigeria.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHAPTERS -->
+<div class="section">
+  <p class="eyebrow">Inside The Guide</p>
+  <h2 class="section-headline">8 chapters. One clear <em>path out.</em></h2>
+
+  <div class="chapter-list">
+    <div class="chapter">
+      <span class="ch-num">01</span>
+      <div>
+        <div class="ch-title">Is Japa Really Right For You?</div>
+        <div class="ch-desc">An honest framework to assess your situation before spending a kobo — and what to do if you're not ready yet.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">02</span>
+      <div>
+        <div class="ch-title">Choosing Your Destination Country</div>
+        <div class="ch-desc">Canada, UK, USA, Germany, Australia, Portugal & more — compared honestly on cost, visa difficulty, job market, and quality of life for Nigerians.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">03</span>
+      <div>
+        <div class="ch-title">Visa Routes Explained Simply</div>
+        <div class="ch-desc">Student visas, skilled worker visas, family sponsorship, and more — which one applies to your situation and exactly how to apply.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">04</span>
+      <div>
+        <div class="ch-title">How Much You Actually Need to Save</div>
+        <div class="ch-desc">Real numbers. Application fees, flight costs, first-month expenses abroad, and a savings plan to get there from any income level.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">05</span>
+      <div>
+        <div class="ch-title">Documents & Preparation</div>
+        <div class="ch-desc">The full checklist — passport renewal, IELTS prep, reference letters, bank statements, and what embassy officers actually look for.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">06</span>
+      <div>
+        <div class="ch-title">How to Avoid Visa Scammers</div>
+        <div class="ch-desc">Red flags to watch for, how legit agents operate, and the exact questions to ask before giving anyone your money.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">07</span>
+      <div>
+        <div class="ch-title">Landing & Settling In</div>
+        <div class="ch-desc">What to do your first 30 days in a new country — housing, SIM cards, bank accounts, finding work, and building your network from scratch.</div>
+      </div>
+    </div>
+    <div class="chapter">
+      <span class="ch-num">08</span>
+      <div>
+        <div class="ch-title">Your 90-Day Japa Action Plan</div>
+        <div class="ch-desc">A week-by-week countdown plan from "thinking about it" to "boarding the plane" — even if you're starting from zero.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section">
+  <p class="eyebrow">Real Nigerians. Real Moves.</p>
+  <h2 class="section-headline">They were exactly <em>where you are now.</em></h2>
+
+  <div class="testi-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"I had been 'planning to japa' for 3 years. This guide gave me a concrete timeline and I applied for my Canadian study permit 6 weeks after reading it."</p>
+      <div class="testi-author">
+        <div class="tav av1">AO</div>
+        <div>
+          <div class="testi-name">Adaora O.</div>
+          <div class="testi-loc">Lagos → Ontario, Canada</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"Chapter 6 alone saved me ₦200,000. I was about to pay a fake agent before I read about the red flags. This guide literally saved me from being scammed."</p>
+      <div class="testi-author">
+        <div class="tav av2">TK</div>
+        <div>
+          <div class="testi-name">Tunde K.</div>
+          <div class="testi-loc">Ibadan, Nigeria</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"The country comparison chapter helped me switch from USA (nearly impossible) to Germany — and I got my visa in 4 months. Best ₦7,000 I ever spent."</p>
+      <div class="testi-author">
+        <div class="tav av3">CF</div>
+        <div>
+          <div class="testi-name">Chidi F.</div>
+          <div class="testi-loc">Enugu → Berlin, Germany</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <p class="testi-quote">"As a corper earning ₦77k, I thought japa was for 'rich people.' The savings plan in Chapter 4 showed me I could be ready in 18 months. I'm now counting down."</p>
+      <div class="testi-author">
+        <div class="tav av4">BI</div>
+        <div>
+          <div class="testi-name">Blessing I.</div>
+          <div class="testi-loc">Port Harcourt, Nigeria</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="section" style="border-bottom:none;">
+  <p class="eyebrow">Get Instant Access</p>
+  <h2 class="section-headline">One guide. <em>Your whole move planned.</em></h2>
+
+  <div class="cta-block">
+    <p class="cta-label">Launch Price — Limited Time</p>
+
+    <div class="price-row">
+      <span class="price-old">₦15,000</span>
+      <span class="price-now">₦7,000</span>
+    </div>
+    <p class="price-sub">One-time payment · Instant PDF download · Yours forever</p>
+
+    <div class="delivery-badge">
+      <span class="clock">📦</span>
+      Physical copy delivered within 7 days
+    </div>
+
+    <a href="https://paystack.com/buy/japa-ueaptr" target="_blank" class="buy-btn">
+      Yes, I Want The Japa Blueprint — ₦7,000 →
+    </a>
+    <p class="btn-sub">Secure payment via Paystack · Delivered to your WhatsApp or email</p>
+
+    <div class="trust-row">
+      <span class="trust-item">🔒 Secure checkout</span>
+      <span class="trust-item">⚡ Instant PDF access</span>
+      <span class="trust-item">📦 Physical copy in 7 days</span>
+      <span class="trust-item">📲 Works on any phone</span>
+    </div>
+
+    <p class="guarantee">
+      <strong>7-day money-back guarantee.</strong> If you read this guide and don't find it useful for your relocation journey — message us and we'll refund you in full. No wahala, no questions asked.
+    </p>
+  </div>
+
+  <!-- ABOUT -->
+  <div style="margin-top: 52px;">
+    <p class="eyebrow">About The Author</p>
+    <div class="about-card">
+      <div class="about-avatar">✍️</div>
+      <div>
+        <div class="about-name">Emeka Nwachukwu</div>
+        <div class="about-bio">A self-taught digital entrepreneur from Onitsha who has helped over 5,000 Nigerians navigate their relocation journeys through workshops, WhatsApp communities, and now — this comprehensive guide. He has personally interviewed over 200 Nigerians who successfully relocated to Canada, the UK, Germany, and Australia and compiled their most practical lessons into this ebook.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div style="margin-top: 52px;">
+    <p class="eyebrow">Common Questions</p>
+    <h2 class="section-headline">Got questions?</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">I have no travel experience. Is this still for me?</div>
+        <div class="faq-a">Yes — especially you. This guide starts from scratch and assumes nothing. Chapter 1 is specifically for people who are just beginning to think about relocating.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Which countries does the guide cover?</div>
+        <div class="faq-a">Canada, United Kingdom, United States, Germany, Australia, Portugal, and the UAE — with detailed visa route breakdowns for each, specific to Nigerian passport holders.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How quickly will I receive it?</div>
+        <div class="faq-a">Immediately after payment — you'll receive a PDF download link via WhatsApp or email. A physical printed copy will be delivered to your address within 7 days.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is this just motivational content or actual steps?</div>
+        <div class="faq-a">Zero motivational speech. Every chapter is practical — forms to fill, costs to expect, documents to gather, and timelines to follow. This is a blueprint, not a pep talk.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What if I've been scammed by a visa agent before?</div>
+        <div class="faq-a">Chapter 6 was written specifically for you. It covers every red flag, how to verify agents, and how to do key parts of the process yourself — directly through embassy websites.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<div class="final-cta">
+  <p style="font-size:11px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--green); margin-bottom:12px;">Your move starts here</p>
+  <p class="big-q">
+    For ₦7,000 — less than a tank of petrol — you could have a clear plan to change your entire life.
+  </p>
+  <a href="https://paystack.com/buy/japa-ueaptr" target="_blank" class="buy-btn" style="max-width:400px; display:block; margin:0 auto 10px;">
+    Get The Japa Blueprint Now — ₦7,000 →
+  </a>
+  <p style="font-size:12px; color:var(--muted); margin-top:12px;">
+    7-day refund guarantee · Instant PDF + physical copy in 7 days · Works on any phone
+  </p>
+</div>
+
+</body>
+</html>
